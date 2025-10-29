@@ -30,12 +30,12 @@ class HOD:
     --- HOD code 
     """
 
-    def __init__(self, param_file=None, args=None, hcat=None, usecols=None, read_Abacus=False, read_pinnochio=False, read_Abacus_mpi=False):
+    def __init__(self, param_file=None, args=None, simname=None, hcat=None, usecols=None, read_Abacus=False, read_pinnochio=False, read_Abacus_mpi=False):
         """
         ---
         """
         self.mpicomm = MPI.COMM_WORLD
-        self.args = yaml.load(open('parameters_HODdefaults.yaml'), Loader=yaml.FullLoader)      
+        self.args = yaml.load(open('/global/homes/m/mpinon/HODDIES/HODDIES/parameters_HODdefaults.yaml'), Loader=yaml.FullLoader)      
 
         def update_dic(d, u):
             for k, v in u.items():
@@ -55,6 +55,9 @@ class HOD:
 
         if 'halo_lc' not in self.args['hcat'].keys():      
             self.args['hcat']['halo_lc'] = False
+
+        if simname is not None:
+            self.args['hcat']['sim_name'] = simname
 
         if hcat is not None:
             if isinstance(hcat, Catalog):
